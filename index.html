@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine 💖</title>
+
+  <!-- Polices romantiques -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink-1:#ff6aa2;
+      --pink-2:#ff3d7f;
+      --pink-3:#ffb3d1;
+      --bg1:#2a0b1a;
+      --bg2:#4b1230;
+      --card: rgba(255,255,255,.12);
+      --card2: rgba(255,255,255,.20);
+      --txt: #fff;
+      --shadow: 0 22px 70px rgba(0,0,0,.38);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--txt);
+      overflow:hidden;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 800px at 20% 20%, #ff3d7f33 0%, transparent 60%),
+                  radial-gradient(900px 700px at 80% 30%, #ffb3d133 0%, transparent 55%),
+                  linear-gradient(120deg, var(--bg1), var(--bg2));
+    }
+
+    /* Animated romantic gradient overlay */
+    .bg-anim{
+      position:fixed;
+      inset:-20%;
+      background: conic-gradient(from 180deg at 50% 50%,
+        #ff3d7f55, #ffb3d155, #ff6aa255, #ff3d7f55);
+      filter: blur(60px) saturate(1.2);
+      opacity:.55;
+      animation: swirl 14s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes swirl{
+      0%{ transform: rotate(0deg) scale(1.05); }
+      100%{ transform: rotate(360deg) scale(1.05); }
+    }
+
+    /* Floating hearts + flowers canvas */
+    #fx{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      opacity:1;
+    }
+
+    .wrap{
+      position:relative;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    /* Card agrandie */
+    .card{
+      width:min(920px, 95vw);
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 32px;
+      padding: 44px 34px 30px; /* + grand */
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background: radial-gradient(560px 240px at 20% 0%, rgba(255,255,255,.22), transparent 60%),
+                  radial-gradient(520px 280px at 80% 10%, rgba(255,255,255,.18), transparent 65%);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    h1{
+      margin: 8px 0 10px;
+      font-size: clamp(26px, 4.2vw, 54px);
+      line-height:1.12;
+      letter-spacing:.2px;
+      position:relative;
+      z-index:1;
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      text-shadow: 0 14px 40px rgba(255,61,127,.25);
+    }
+
+    /* Type animation (plus large, ne coupe plus) */
+    .type{
+      display:inline-block;
+      white-space:normal;       /* <- permet le retour à la ligne */
+      border-right: 3px solid rgba(255,255,255,.75);
+      padding-right:6px;
+      overflow:hidden;
+      max-width:0;
+      animation: typing 2.6s steps(42,end) .2s forwards, caret .9s step-end infinite;
+    }
+    @keyframes typing{ to { max-width: 100%; } }
+    @keyframes caret{ 50%{ border-color: transparent; } }
+
+    .sub{
+      margin: 0 auto 18px;
+      max-width: 62ch;
+      opacity:.92;
+      font-size: clamp(14px, 2vw, 16px);
+      position:relative;
+      z-index:1;
+      font-weight: 500;
+    }
+
+    .btn-col{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      margin-top: 18px;
+      position:relative;
+      z-index:2;
+    }
+
+    button{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      font-size: 16px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      box-shadow: 0 14px 30px rgba(0,0,0,.22);
+      position:relative;
+      min-width: 210px;
+    }
+
+    #yes{
+      background: linear-gradient(135deg, #ff3d7f, #ff6aa2);
+      color:white;
+    }
+    #yes:hover{ transform: translateY(-2px) scale(1.02); filter:saturate(1.05); }
+    #yes:active{ transform: translateY(0px) scale(.99); }
+
+    /* "No" button (insaisissable) */
+    #no{
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.25);
+      color:white;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .result{
+      margin-top: 18px;
+      min-height: 68px;
+      position:relative;
+      z-index:1;
+    }
+
+    .msg{
+      display:inline-block;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 18px 50px rgba(0,0,0,.18);
+      transform: translateY(6px);
+      opacity:0;
+      animation: pop .38s ease forwards;
+      font-family: "Poppins", sans-serif;
+    }
+    @keyframes pop{
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    .spark{
+      position:absolute;
+      inset:auto 0 -24px 0;
+      height:70px;
+      background: radial-gradient(closest-side, rgba(255,255,255,.18), transparent);
+      filter: blur(10px);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .footer{
+      margin-top: 12px;
+      opacity:.80;
+      font-size: 13px;
+      position:relative;
+      z-index:1;
+      font-weight:600;
+    }
+
+    /* Zone de jeu : le "Non" doit être juste sous "Oui" au départ */
+    .play-area{
+      position:relative;
+      width:100%;
+      height: 92px;
+    }
+
+    .no-wrap{
+      position:absolute;
+      left: 50%;
+      top: 0;                 /* sous le Oui */
+      transform: translateX(-50%);
+      transition: left .08s ease, top .08s ease;
+    }
+
+    @media (max-width: 520px){
+      .play-area{ height: 130px; }
+      button{ width: 220px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-anim"></div>
+  <canvas id="fx"></canvas>
+
+  <div class="wrap">
+    <div class="card" id="card">
+      <h1>
+        <span class="type">Veux-tu être ma Valentine, ma Jadou ? 🥰</span>
+      </h1>
+
+      <p class="sub">Tu as intérêt à bien choisir ! Sinon patate patate ✊</p>
+
+      <!-- Oui en haut, Non juste dessous -->
+      <div class="btn-col">
+        <button id="yes">Oui ❤️</button>
+
+        <div class="play-area" id="playArea">
+          <div class="no-wrap" id="noWrap">
+            <button id="no">Non 😔</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" id="result"></div>
+      <div class="spark"></div>
+
+      <div class="footer">Essaye d'appuyer sur Non 😂</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Canvas FX: hearts + BIG flowers =====
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let W, H, items = [];
+
+    function resize(){
+      const dpr = devicePixelRatio || 1;
+      W = canvas.width = innerWidth * dpr;
+      H = canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+    }
+    addEventListener("resize", resize);
+    resize();
+
+    const dpr = devicePixelRatio || 1;
+    const rand = (a,b)=>Math.random()*(b-a)+a;
+
+    function makeHeart(){
+      return {
+        kind:"heart",
+        x: rand(0, W),
+        y: rand(H, H + H*0.35),
+        s: rand(18, 34) * dpr,          // + grand
+        vy: rand(0.7, 1.8) * dpr,
+        vx: rand(-0.25, 0.25) * dpr,
+        a: rand(0.25, 0.85),
+        rot: rand(-0.6, 0.6),
+        vr: rand(-0.01, 0.01)
+      };
+    }
+
+    function makeFlower(){
+      return {
+        kind:"flower",
+        x: rand(0, W),
+        y: rand(H, H + H*0.5),
+        r: rand(22, 44) * dpr,          // fleurs + grandes
+        vy: rand(0.5, 1.3) * dpr,
+        vx: rand(-0.18, 0.18) * dpr,
+        a: rand(0.18, 0.50),
+        rot: rand(-Math.PI, Math.PI),
+        vr: rand(-0.006, 0.006)
+      };
+    }
+
+    function init(){
+      const countHearts = Math.min(85, Math.floor(innerWidth / 13));
+      const countFlowers = Math.min(45, Math.floor(innerWidth / 26)); // + fleurs
+      items = [
+        ...Array.from({length: countHearts}, makeHeart),
+        ...Array.from({length: countFlowers}, makeFlower),
+      ];
+    }
+    init();
+
+    function drawHeart(x, y, size, rot, alpha){
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+
+      ctx.beginPath();
+      const s = size;
+      ctx.moveTo(0, s*0.28);
+      ctx.bezierCurveTo(0, -s*0.22, -s*0.5, -s*0.22, -s*0.5, s*0.18);
+      ctx.bezierCurveTo(-s*0.5, s*0.54, 0, s*0.82, 0, s);
+      ctx.bezierCurveTo(0, s*0.82, s*0.5, s*0.54, s*0.5, s*0.18);
+      ctx.bezierCurveTo(s*0.5, -s*0.22, 0, -s*0.22, 0, s*0.28);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(-s, -s, s, s);
+      grad.addColorStop(0, "rgba(255,61,127,0.95)");
+      grad.addColorStop(1, "rgba(255,179,209,0.95)");
+      ctx.fillStyle = grad;
+      ctx.shadowColor = "rgba(255,61,127,0.35)";
+      ctx.shadowBlur = 22 * dpr;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFlower(x, y, r, rot, alpha){
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+
+      // petals
+      const petals = 6;
+      for(let i=0;i<petals;i++){
+        ctx.save();
+        ctx.rotate((Math.PI*2/petals)*i);
+        ctx.beginPath();
+        ctx.ellipse(0, -r*0.55, r*0.45, r*0.75, 0, 0, Math.PI*2);
+        const pg = ctx.createLinearGradient(0, -r, 0, 0);
+        pg.addColorStop(0, "rgba(255,179,209,0.90)");
+        pg.addColorStop(1, "rgba(255,61,127,0.78)");
+        ctx.fillStyle = pg;
+        ctx.shadowColor = "rgba(255,179,209,0.22)";
+        ctx.shadowBlur = 18 * dpr;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // center
+      ctx.beginPath();
+      ctx.arc(0, 0, r*0.32, 0, Math.PI*2);
+      const cg = ctx.createRadialGradient(-r*0.12,-r*0.12, r*0.05, 0,0, r*0.35);
+      cg.addColorStop(0, "rgba(255,255,255,0.95)");
+      cg.addColorStop(1, "rgba(255,215,230,0.65)");
+      ctx.fillStyle = cg;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+
+      for(const it of items){
+        it.y -= it.vy;
+        it.x += it.vx;
+        it.rot += it.vr;
+
+        if(it.kind==="heart"){
+          drawHeart(it.x, it.y, it.s, it.rot, it.a);
+          if(it.y < -80*dpr){
+            Object.assign(it, makeHeart(), { y: H + rand(0, H*0.25) });
+          }
+        } else {
+          drawFlower(it.x, it.y, it.r, it.rot, it.a);
+          if(it.y < -120*dpr){
+            Object.assign(it, makeFlower(), { y: H + rand(0, H*0.35) });
+          }
+        }
+
+        if(it.x < -80*dpr) it.x = W + 80*dpr;
+        if(it.x > W + 80*dpr) it.x = -80*dpr;
+      }
+
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // ===== "No" button runs away (well placed at start) =====
+    const playArea = document.getElementById("playArea");
+    const noWrap = document.getElementById("noWrap");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const result = document.getElementById("result");
+
+    const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+
+    // Ensure initial position: centered, just below Yes
+    function setNoInitial(){
+      noWrap.style.left = "50%";
+      noWrap.style.top  = "6px";
+      noWrap.style.transform = "translateX(-50%)";
+    }
+    setNoInitial();
+
+    function moveNoButton(avoidX, avoidY){
+      const areaRect = playArea.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const padding = 8;
+      const maxX = Math.max(0, areaRect.width - btnRect.width - padding*2);
+      const maxY = Math.max(0, areaRect.height - btnRect.height - padding*2);
+
+      let x = Math.random() * maxX;
+      let y = Math.random() * maxY;
+
+      if (typeof avoidX === "number" && typeof avoidY === "number"){
+        const cx = avoidX - areaRect.left;
+        const cy = avoidY - areaRect.top;
+
+        // If too close, jump away
+        const dist = Math.hypot((cx - (x+btnRect.width/2)), (cy - (y+btnRect.height/2)));
+        if (dist < 120){
+          x = clamp(maxX - cx + rand(-20, 20), 0, maxX);
+          y = clamp(maxY - cy + rand(-20, 20), 0, maxY);
+        }
+      }
+
+      noWrap.style.transform = "none";
+      noWrap.style.left = (padding + x) + "px";
+      noWrap.style.top  = (padding + y) + "px";
+    }
+
+    playArea.addEventListener("mousemove", (e) => {
+      const r = noBtn.getBoundingClientRect();
+      const dist = Math.hypot(
+        e.clientX - (r.left + r.width/2),
+        e.clientY - (r.top  + r.height/2)
+      );
+      if(dist < 120) moveNoButton(e.clientX, e.clientY);
+    });
+
+    noBtn.addEventListener("mouseenter", (e) => moveNoButton(e.clientX, e.clientY));
+    noBtn.addEventListener("mousedown", (e) => { e.preventDefault(); moveNoButton(e.clientX, e.clientY); });
+
+    // Mobile
+    playArea.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      if(t) moveNoButton(t.clientX, t.clientY);
+    }, {passive:true});
+
+    // ===== YES click message =====
+    yesBtn.addEventListener("click", () => {
+      result.innerHTML = `
+        <div class="msg">
+          <div style="font-size:18px; font-weight:900; margin-bottom:6px;">
+            JE SAVAIS QUE T'ALLAIS DIRE OUI 😍
+          </div>
+          <div style="font-size:15px; line-height:1.5; opacity:.95;">
+            Je t’aime fort, ma Jadou d’amour ❤️❤️❤️
+          </div>
+        </div>
+      `;
+
+      // Make "No" stop moving and surrender
+      noBtn.textContent = "Trop tard 😌";
+      noBtn.style.cursor = "not-allowed";
+      noBtn.style.opacity = "0.65";
+      noBtn.disabled = true;
+
+      // Small burst: add extra hearts quickly
+      for(let i=0;i<22;i++){
+        items.push({
+          kind:"heart",
+          x: Math.random()*W,
+          y: Math.random()*(H*0.2) + H*0.35,
+          s: rand(20, 34) * dpr,
+          vy: rand(1.8, 2.9) * dpr,
+          vx: rand(-1.0, 1.0) * dpr,
+          a: rand(0.35, 0.95),
+          rot: rand(-1.0, 1.0),
+          vr: rand(-0.03, 0.03)
+        });
+      }
+    });
+  </script>
+</body>
+</html>
